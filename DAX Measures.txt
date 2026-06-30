@@ -1,0 +1,385 @@
+// ============================================================
+// DAX MEASURES — AIA Index-Linked Insurance Dashboard
+// ผูกกับ Excel: AIA_Index_Template.xlsx
+// Sheets ที่ใช้: ① Product Master, ② Cohort Schedule,
+//               ③ Index Prices, ④ FX Rates
+// Power BI จะ transform เองผ่าน Power Query
+// ไม่ต้องใช้ Sheet ⑥⑦⑧
+// ============================================================
+//
+// ══ วิธีใช้ไฟล์นี้ ══════════════════════════════════════════
+// 1. Import Excel เข้า Power BI (ดูขั้นตอนท้ายไฟล์)
+// 2. Power BI จะสร้าง Table ชื่อตามชื่อ Sheet อัตโนมัติ
+// 3. Copy measure ทีละอัน → New Measure → Paste → Enter
+// 4. จุดที่ต้องแก้จะมี comment บอก ★ แก้ตรงนี้ ★
+// ============================================================
+
+
+// ── ชื่อ Table ที่ Power BI จะสร้างจาก Excel ───────────────
+// เมื่อ Import Sheet "① Product Master"    → Table ชื่อ: Product Master
+// เมื่อ Import Sheet "② Cohort Schedule"  → Table ชื่อ: Cohort Schedule
+// เมื่อ Import Sheet "③ Index Prices"     → Table ชื่อ: Index Prices
+// เมื่อ Import Sheet "④ FX Rates"         → Table ชื่อ: FX Rates
+//
+// ★ แก้ตรงนี้ ★ ถ้าชื่อ Table ใน Power BI ไม่ตรง:
+// ไปที่ Power Query → ดูชื่อ Table ฝั่งซ้าย → แก้ชื่อใน DAX ให้ตรง
+// ============================================================
+
+
+// ════════════════════════════════════════════════════════════
+// SECTION A: INDEX RETURN MEASURES
+// อิงจาก Sheet ③ Index Prices
+// Columns ที่ใช้: วันที่, S&P 500, NASDAQ 100, Hang Seng,
+//                Nikkei 225, Euro Stoxx 50
+// ════════════════════════════════════════════════════════════
+
+// ── Measure 1: ราคา Index ล่าสุด ─────────────────────────
+// ใช้แสดงใน Card visual หน้า Index Dashboard
+Latest Index Price =
+VAR SelectedIndex = SELECTEDVALUE('Product Master'[Index ที่ผูก])
+// ★ แก้ตรงนี้ ★ ถ้าชื่อ column ใน Sheet ③ ไม่ใช่ชื่อ index ตรงๆ
+// เช่น ถ้าใช้ "SPX" แทน "S&P 500" ให้แก้ใน SWITCH ด้านล่าง
+RETURN
+    SWITCH(
+        SelectedIndex,
+        "S&P 500",      CALCULATE(MAX('Index Prices'[S&P 500]),      ALLEXCEPT('Index Prices', 'Index Prices'[วันที่])),
+        "NASDAQ 100",   CALCULATE(MAX('Index Prices'[NASDAQ 100]),   ALLEXCEPT('Index Prices', 'Index Prices'[วันที่])),
+        "Hang Seng",    CALCULATE(MAX('Index Prices'[Hang Seng]),    ALLEXCEPT('Index Prices', 'Index Prices'[วันที่])),
+        "Nikkei 225",   CALCULATE(MAX('Index Prices'[Nikkei 225]),   ALLEXCEPT('Index Prices', 'Index Prices'[วันที่])),
+        "Euro Stoxx 50",CALCULATE(MAX('Index Prices'[Euro Stoxx 50]),ALLEXCEPT('Index Prices', 'Index Prices'[วันที่])),
+        BLANK()
+    )
+
+
+// ── Measure 2: ราคา Index ณ วันเริ่ม Cohort (Base Price) ─
+// ใช้เป็นฐานคำนวณ % return — ดึงจาก Sheet ②
+Base Index Price =
+VAR CohortStart =
+    CALCULATE(
+        MIN('Cohort Schedule'[วันเริ่ม Cohort]),
+        ALLEXCEPT('Cohort Schedule',
+            'Cohort Schedule'[Product ID],
+            'Cohort Schedule'[Cohort No.])
+    )
+VAR SelectedIndex = SELECTEDVALUE('Product Master'[Index ที่ผูก])
+// ★ แก้ตรงนี้ ★ ชื่อ column ต้องตรงกับหัว column ใน Sheet ③
+RETURN
+    SWITCH(
+        SelectedIndex,
+        "S&P 500",
+            CALCULATE(
+                MAX('Index Prices'[S&P 500]),
+                'Index Prices'[วันที่] = CohortStart
+            ),
+        "NASDAQ 100",
+            CALCULATE(
+                MAX('Index Prices'[NASDAQ 100]),
+                'Index Prices'[วันที่] = CohortStart
+            ),
+        "Hang Seng",
+            CALCULATE(
+                MAX('Index Prices'[Hang Seng]),
+                'Index Prices'[วันที่] = CohortStart
+            ),
+        "Nikkei 225",
+            CALCULATE(
+                MAX('Index Prices'[Nikkei 225]),
+                'Index Prices'[วันที่] = CohortStart
+            ),
+        "Euro Stoxx 50",
+            CALCULATE(
+                MAX('Index Prices'[Euro Stoxx 50]),
+                'Index Prices'[วันที่] = CohortStart
+            ),
+        BLANK()
+    )
+
+
+// ── Measure 3: Index Return % จากต้น Cohort ──────────────
+// = (ราคาปัจจุบัน - ราคาวันแรก) / ราคาวันแรก
+// ใช้ใน Card หน้า ① Product Viewer
+Index Return % =
+VAR CurrentPrice = [Latest Index Price]
+VAR BasePrice    = [Base Index Price]
+RETURN
+    IF(
+        NOT ISBLANK(BasePrice) && BasePrice <> 0,
+        DIVIDE(CurrentPrice - BasePrice, BasePrice),
+        BLANK()
+    )
+
+
+// ── Measure 4: Index Normalized (เริ่มที่ 100) ───────────
+// ใช้ plot เส้นน้ำเงินในกราฟหน้า ① และ ②
+// วันแรก = 100, วันถัดไปขึ้นลงตาม %
+Index Value Normalized =
+VAR CurrentPrice = [Latest Index Price]
+VAR BasePrice    = [Base Index Price]
+RETURN
+    IF(
+        NOT ISBLANK(BasePrice) && BasePrice <> 0,
+        DIVIDE(CurrentPrice, BasePrice) * 100,
+        BLANK()
+    )
+
+
+// ── Measure 5: Index Return 1 เดือน ──────────────────────
+// ใช้ใน Matrix หน้า ③ Index Dashboard
+Index Return 1M =
+VAR SelectedIndex = SELECTEDVALUE('Product Master'[Index ที่ผูก])
+VAR CurrentDate   = MAX('Index Prices'[วันที่])
+VAR Date1M        = EDATE(CurrentDate, -1)
+VAR PriceCurrent  = [Latest Index Price]
+// ★ แก้ตรงนี้ ★ ชื่อ column ต้องตรงกับ Sheet ③
+VAR Price1M =
+    SWITCH(
+        SelectedIndex,
+        "S&P 500",       CALCULATE(MAX('Index Prices'[S&P 500]),       'Index Prices'[วันที่] <= Date1M),
+        "NASDAQ 100",    CALCULATE(MAX('Index Prices'[NASDAQ 100]),    'Index Prices'[วันที่] <= Date1M),
+        "Hang Seng",     CALCULATE(MAX('Index Prices'[Hang Seng]),     'Index Prices'[วันที่] <= Date1M),
+        "Nikkei 225",    CALCULATE(MAX('Index Prices'[Nikkei 225]),    'Index Prices'[วันที่] <= Date1M),
+        "Euro Stoxx 50", CALCULATE(MAX('Index Prices'[Euro Stoxx 50]),'Index Prices'[วันที่] <= Date1M),
+        BLANK()
+    )
+RETURN DIVIDE(PriceCurrent - Price1M, Price1M)
+
+
+// ── Measure 6: Index Return 3 เดือน ──────────────────────
+Index Return 3M =
+VAR SelectedIndex = SELECTEDVALUE('Product Master'[Index ที่ผูก])
+VAR CurrentDate   = MAX('Index Prices'[วันที่])
+VAR Date3M        = EDATE(CurrentDate, -3)
+VAR PriceCurrent  = [Latest Index Price]
+VAR Price3M =
+    SWITCH(
+        SelectedIndex,
+        "S&P 500",       CALCULATE(MAX('Index Prices'[S&P 500]),       'Index Prices'[วันที่] <= Date3M),
+        "NASDAQ 100",    CALCULATE(MAX('Index Prices'[NASDAQ 100]),    'Index Prices'[วันที่] <= Date3M),
+        "Hang Seng",     CALCULATE(MAX('Index Prices'[Hang Seng]),     'Index Prices'[วันที่] <= Date3M),
+        "Nikkei 225",    CALCULATE(MAX('Index Prices'[Nikkei 225]),    'Index Prices'[วันที่] <= Date3M),
+        "Euro Stoxx 50", CALCULATE(MAX('Index Prices'[Euro Stoxx 50]),'Index Prices'[วันที่] <= Date3M),
+        BLANK()
+    )
+RETURN DIVIDE(PriceCurrent - Price3M, Price3M)
+
+
+// ── Measure 7: Index Return YTD ───────────────────────────
+Index Return YTD =
+VAR SelectedIndex = SELECTEDVALUE('Product Master'[Index ที่ผูก])
+VAR CurrentDate   = MAX('Index Prices'[วันที่])
+VAR StartOfYear   = DATE(YEAR(CurrentDate), 1, 1)
+VAR PriceCurrent  = [Latest Index Price]
+VAR PriceYearStart =
+    SWITCH(
+        SelectedIndex,
+        "S&P 500",       CALCULATE(MIN('Index Prices'[S&P 500]),       'Index Prices'[วันที่] >= StartOfYear),
+        "NASDAQ 100",    CALCULATE(MIN('Index Prices'[NASDAQ 100]),    'Index Prices'[วันที่] >= StartOfYear),
+        "Hang Seng",     CALCULATE(MIN('Index Prices'[Hang Seng]),     'Index Prices'[วันที่] >= StartOfYear),
+        "Nikkei 225",    CALCULATE(MIN('Index Prices'[Nikkei 225]),    'Index Prices'[วันที่] >= StartOfYear),
+        "Euro Stoxx 50", CALCULATE(MIN('Index Prices'[Euro Stoxx 50]),'Index Prices'[วันที่] >= StartOfYear),
+        BLANK()
+    )
+RETURN DIVIDE(PriceCurrent - PriceYearStart, PriceYearStart)
+
+
+// ════════════════════════════════════════════════════════════
+// SECTION B: PRODUCT RETURN MEASURES
+// อิงจาก Sheet ① Product Master + ② Cohort Schedule
+// Columns ที่ใช้จาก Sheet ①:
+//   Participation Rate, Cap Rate, Floor Rate
+// ════════════════════════════════════════════════════════════
+
+// ── Measure 8: Product Return (หลัง Terms) ───────────────
+// สูตรหลัก: min(Index Return × Participation Rate, Cap Rate)
+// แล้ว max กับ Floor Rate (ไม่ให้ติดลบ)
+// ใช้ใน Card หน้า ① และตาราง หน้า ④
+Product Return =
+VAR IndexRet = [Index Return %]
+// ★ แก้ตรงนี้ ★ ถ้าชื่อ column ใน Sheet ① ไม่ตรง
+// เช่น ถ้า column ชื่อ "PR" ให้แก้เป็น 'Product Master'[PR]
+VAR PR    = MAX('Product Master'[Participation Rate])
+VAR Cap   = MAX('Product Master'[Cap Rate (%)])  / 100
+VAR Floor = MAX('Product Master'[Floor Rate (%)]) / 100
+// หมายเหตุ: /100 เพราะ Excel เก็บเป็นตัวเลข เช่น 12 = 12%
+// ★ แก้ตรงนี้ ★ ถ้า Excel เก็บเป็น 0.12 แทน 12 ให้ลบ /100 ออก
+VAR RawReturn = IndexRet * PR
+VAR Capped    = MIN(RawReturn, Cap)
+VAR Floored   = MAX(Capped, Floor)
+RETURN
+    IF(NOT ISBLANK(IndexRet), Floored, BLANK())
+
+
+// ── Measure 9: Effective Cap ──────────────────────────────
+// return สูงสุดที่ลูกค้าได้จริง = Participation × Cap
+// ใช้แสดงใน Info Strip หน้า ① และตาราง หน้า ④
+Effective Cap =
+// ★ แก้ตรงนี้ ★ ชื่อ column ต้องตรงกับ Sheet ①
+VAR PR  = MAX('Product Master'[Participation Rate])
+VAR Cap = MAX('Product Master'[Cap Rate (%)]) / 100
+// ถ้า Excel เก็บ cap เป็น 0.12 ให้ลบ /100 ออก
+RETURN PR * Cap
+
+
+// ── Measure 10: Product Value Normalized (เริ่มที่ 100) ──
+// ใช้ plot เส้นแดงในกราฟ หน้า ① และ ②
+// ลูกค้าเริ่มที่ 100 → ขึ้นลงตาม product return จริง
+Product Value Normalized =
+VAR Ret = [Product Return]
+RETURN
+    IF(NOT ISBLANK(Ret), 100 * (1 + Ret), BLANK())
+
+
+// ── Measure 11: Days Since Cohort Start ──────────────────
+// จำนวนวันที่ผ่านมาตั้งแต่วันเริ่ม cohort
+// ใช้เป็นแกน X ในกราฟหน้า ② Comparator
+Days Since Cohort Start =
+// ★ แก้ตรงนี้ ★ ชื่อ column วันที่จาก Sheet ②
+DATEDIFF(
+    MAX('Cohort Schedule'[วันเริ่ม Cohort]),
+    TODAY(),
+    DAY
+)
+
+
+// ── Measure 12: % Term Elapsed ────────────────────────────
+// ผ่านไปแล้วกี่ % ของอายุกรมธรรม์
+// ใช้ทำ Progress Bar หน้า ⑤ Cohort Reference
+Pct Term Elapsed =
+// ★ แก้ตรงนี้ ★ ชื่อ column จาก Sheet ①
+VAR TermYears = MAX('Product Master'[ระยะเวลา (ปี)])
+RETURN
+    DIVIDE(
+        [Days Since Cohort Start],
+        TermYears * 365
+    )
+
+
+// ════════════════════════════════════════════════════════════
+// SECTION C: FX MEASURES
+// อิงจาก Sheet ④ FX Rates
+// Columns ที่ใช้: เดือน (MM/YYYY), USD/THB, HKD/THB,
+//                EUR/THB, JPY/THB
+// ════════════════════════════════════════════════════════════
+
+// ── Measure 13: FX Rate ล่าสุด ───────────────────────────
+// ใช้แสดงใน Card หน้า ④
+Latest FX Rate =
+VAR SelectedCurrency = SELECTEDVALUE('Product Master'[สกุลเงิน Index])
+// ★ แก้ตรงนี้ ★ ชื่อ column ใน Sheet ④ ต้องตรง
+RETURN
+    SWITCH(
+        SelectedCurrency,
+        "USD", CALCULATE(LASTNONBLANK('FX Rates'[USD/THB], 1), ALLEXCEPT('FX Rates', 'FX Rates'[เดือน (MM/YYYY)])),
+        "HKD", CALCULATE(LASTNONBLANK('FX Rates'[HKD/THB], 1), ALLEXCEPT('FX Rates', 'FX Rates'[เดือน (MM/YYYY)])),
+        "EUR", CALCULATE(LASTNONBLANK('FX Rates'[EUR/THB], 1), ALLEXCEPT('FX Rates', 'FX Rates'[เดือน (MM/YYYY)])),
+        "JPY", CALCULATE(LASTNONBLANK('FX Rates'[JPY/THB], 1), ALLEXCEPT('FX Rates', 'FX Rates'[เดือน (MM/YYYY)])),
+        BLANK()
+    )
+
+
+// ── Measure 14: FX Change YTD ─────────────────────────────
+// อัตราแลกเปลี่ยนเปลี่ยนแปลงกี่ % ตั้งแต่ต้นปี
+// บวก = THB อ่อนค่า (ดีสำหรับ product สกุลเงินต่างประเทศ)
+// ลบ  = THB แข็งค่า (ลด return จริงของลูกค้า)
+FX Change YTD =
+VAR SelectedCurrency = SELECTEDVALUE('Product Master'[สกุลเงิน Index])
+VAR LatestMonth      = MAX('FX Rates'[เดือน (MM/YYYY)])
+VAR StartYear        = DATE(YEAR(LatestMonth), 1, 1)
+VAR RateCurrent      = [Latest FX Rate]
+VAR RateStart =
+    SWITCH(
+        SelectedCurrency,
+        "USD", CALCULATE(MIN('FX Rates'[USD/THB]), 'FX Rates'[เดือน (MM/YYYY)] >= StartYear),
+        "HKD", CALCULATE(MIN('FX Rates'[HKD/THB]), 'FX Rates'[เดือน (MM/YYYY)] >= StartYear),
+        "EUR", CALCULATE(MIN('FX Rates'[EUR/THB]), 'FX Rates'[เดือน (MM/YYYY)] >= StartYear),
+        "JPY", CALCULATE(MIN('FX Rates'[JPY/THB]), 'FX Rates'[เดือน (MM/YYYY)] >= StartYear),
+        BLANK()
+    )
+RETURN DIVIDE(RateCurrent - RateStart, RateStart)
+
+
+// ── Measure 15: Product Return ปรับ FX แล้ว ──────────────
+// return จริงในสายตาลูกค้าที่ถือเงินบาท
+// ใช้ใน Card หน้า ① (ตัวเลือกเพิ่มเติม)
+Product Return FX Adjusted =
+VAR ProductRet = [Product Return]
+VAR FXChg      = [FX Change YTD]
+// สูตร: Product Return + FX Change
+// ถ้า THB อ่อนค่า FX บวก → ลูกค้าได้มากขึ้น
+// ถ้า THB แข็งค่า FX ลบ  → ลูกค้าได้น้อยลง
+RETURN
+    IF(NOT ISBLANK(ProductRet), ProductRet + FXChg, BLANK())
+
+
+// ════════════════════════════════════════════════════════════
+// SECTION D: HELPER MEASURES
+// ════════════════════════════════════════════════════════════
+
+// ── Measure 16: จำนวน Active Products ────────────────────
+// ใช้แสดงใน Card หน้า ① บนสุด
+Active Products Count =
+// ★ แก้ตรงนี้ ★ ถ้าชื่อ column สถานะไม่ใช่ "สถานะ"
+// หรือค่าไม่ใช่ "Active" เช่น อาจเป็น "กำลังขาย" ก็แก้ตรงนี้
+CALCULATE(
+    DISTINCTCOUNT('Product Master'[Product ID]),
+    'Product Master'[สถานะ] = "Active"
+)
+
+
+// ── Measure 17: Product Return Label (Format %) ───────────
+// ใช้ใน Tooltip ของกราฟ ให้แสดงเป็น +9.60% / -2.10%
+Product Return Label =
+VAR Ret = [Product Return]
+RETURN
+    IF(
+        NOT ISBLANK(Ret),
+        FORMAT(Ret, "+0.00%;-0.00%;0.00%"),
+        "-"
+    )
+
+
+// ════════════════════════════════════════════════════════════
+// ขั้นตอน Import Excel เข้า Power BI
+// ════════════════════════════════════════════════════════════
+//
+// STEP 1 — เปิด Power BI Desktop
+//   Home → Get Data → Excel Workbook
+//   → เลือกไฟล์ AIA_Index_Template.xlsx
+//
+// STEP 2 — เลือก Sheet ที่จะใช้ (4 อัน)
+//   ✓ ① Product Master
+//   ✓ ② Cohort Schedule
+//   ✓ ③ Index Prices
+//   ✓ ④ FX Rates
+//   (ไม่ต้องเลือก ⑥⑦⑧)
+//   → คลิก Transform Data
+//
+// STEP 3 — ตรวจ Data Type ใน Power Query
+//   'Index Prices'[วันที่]              → Date
+//   'FX Rates'[เดือน (MM/YYYY)]         → Date
+//   'Cohort Schedule'[วันเริ่ม Cohort]  → Date
+//   'Cohort Schedule'[วันสิ้นสุด Cohort]→ Date
+//   'Product Master'[Participation Rate] → Decimal Number
+//   'Product Master'[Cap Rate (%)]       → Decimal Number
+//   'Product Master'[Floor Rate (%)]     → Decimal Number
+//   → Close & Apply
+//
+// STEP 4 — สร้าง Relationship (Model View)
+//   'Product Master'[Product ID] → 'Cohort Schedule'[Product ID]
+//   'Product Master'[Index ที่ผูก] → (ใช้ DAX SWITCH แทน)
+//
+// STEP 5 — ใส่ DAX Measures
+//   คลิกที่ Table 'Product Master' ใน Fields pane
+//   Home → New Measure → Copy Measure ด้านบนทีละอัน → Enter
+//   ทำซ้ำจนครบ 17 Measures
+//
+// ★★ จุดที่ต้องแก้ให้ตรงกับ Excel จริง ★★
+// ทุกจุดที่ต้องแก้มี comment "★ แก้ตรงนี้ ★" กำกับไว้
+// สิ่งที่ต้องตรวจ:
+//   1. ชื่อ Table (ตรงกับชื่อ Sheet ใน Excel?)
+//   2. ชื่อ Column (ตรงกับหัวตารางใน Excel?)
+//   3. Cap/Floor เก็บเป็น 12 หรือ 0.12 ใน Excel?
+//      → ถ้า 0.12 ให้ลบ /100 ออกจาก Measure 8, 9
+//   4. ชื่อ Index ใน Sheet ① ตรงกับหัว column Sheet ③?
+//      → "S&P 500" ต้องสะกดเหมือนกันทุกตัวอักษร
+// ============================================================
