@@ -1,243 +1,253 @@
-================================================================
-PUMA OUTLINE — AIA Index Intelligence Dashboard
-Presentation 15 นาที | Pitch Style
-================================================================
+Big Storyline
 
+Core idea
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-PUMA DIAGRAM — Main Storyline
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Index-linked insurance is not just growing — it is getting harder to track.
+Competitors are launching more products, each product uses different indexes, cohorts, FX rates, participation rates, and return formulas.
 
-[HEAD / MAIN IDEA]
-ตลาด Index Insurance กำลัง Boom — AIA ต้องคว้าโอกาสนี้
-และ Dashboard นี้คือเครื่องมือที่จะช่วยให้ทีมทำได้
+So the real problem is not “AIA does not have data.”
+The real problem is:
 
-        ↓               ↓               ↓               ↓
-  [BIG WHY]       [HURDLE]         [VISION]         [OPTION]
+The data exists, but it is scattered, slow to collect, and difficult to turn into decisions.
 
-  W1: ตลาด life    H1: ทีมไม่รู้     V1: Dashboard     O1: Excel +
-  insurance ไทย    ว่า terms ของ     รวม 5 indices     Power BI ทำ
-  GWP 636.7B THB   แต่ละบริษัท      + FX + cohort     งานบนคอม
-  ($18.3B) ปี 2023  ต่างกันแค่ไหน    3 บริษัทในที่เดียว  บริษัทได้เลย
+Then introduce:
 
-  W2: AIA เป็น     H2: ข้อมูล FX,   V2: Product       O2: อัปเดต
-  #1 market leader  participation,    Viewer — เห็น     ข้อมูลใหม่
-  agency share 41%  cohort กระจาย     upside/downside   ใน 15 นาที
-  VONB +21% (2023)  ไม่มีที่รวม       ทันทีหลังเลือก    แทนที่จะใช้
-                                     product           เวลาทั้งวัน
+OneView turns scattered market data into one clear intelligence dashboard.
 
-  W3: competitor   H3: ต้องใช้เวลา  V3: Comparator    O3: เพิ่ม
-  ออก product       หลายชั่วโมงเพื่อ  — compare 2       product/index
-  ใหม่ถี่ขึ้น        pull ข้อมูล       products แม้       ใหม่ได้เรื่อยๆ
-  terms ซับซ้อน     ก่อนประชุม 1 ครั้ง cohort ไม่ตรงกัน  ไม่ต้อง rebuild
+⸻
 
-[TAIL / CLOSE]
-Dashboard พร้อมใช้แล้ว — ขอแค่ข้อมูลจริงและ feedback จากทีม
+Presentation Flow
 
+1. Opening Hook: “Simple question, complicated answer”
 
-================================================================
-SLIDE-BY-SLIDE OUTLINE
-================================================================
+เริ่มด้วยคำถามบนสไลด์ใหญ่ ๆ:
 
+If an index increases by 20%, what return does the customer actually get?
 
-────────────────────────────────────────────────────────────────
-SLIDE 1 | HOOK — Stunning Opening          (~1.5 นาที)
-────────────────────────────────────────────────────────────────
-หัวข้อ: "ถ้าคุณซื้อ index insurance วันนี้ คุณได้กี่ %?"
+ให้ pause 2–3 วิ แล้วพูดว่า:
 
-→ เปิดด้วยคำถามตรงๆ กับคนดูก่อนเลย
-  "ถ้าวันนี้ซื้อ product AIA แล้ว index ขึ้น 20% — ได้กลับมากี่ %?"
-  pause ให้คนดูคิด
+“Sounds simple, right? But in index-linked insurance, the answer is not 20%.”
 
-→ เฉลยด้วย visual เดียว ตัวเลขใหญ่บน slide:
-  "คำตอบ: +9.6% ไม่ใช่ +20%"
-  สมการสั้นๆ: Index Return × Participation Rate → ถูก Cap
+แล้วค่อยโชว์ว่าเราต้องดู:
 
-→ Hook ที่ต้องการ:
-  ทำให้คนตระหนักว่า product เหล่านี้ซับซ้อนกว่าที่คิด
-  และถ้าทีมไม่มีเครื่องมือ จะ miss insight ได้ง่ายมาก
+* Product name
+* Cohort
+* Initial index level
+* Latest index level
+* Initial FX rate
+* Latest FX rate
+* Participation rate
+* Return formula
+* Guarantee condition
 
-→ Visual แนะนำ:
-  Slide พื้นดำ ตัวเลขสีขาวใหญ่ — ไม่ต้องมีอะไรเพิ่ม
-  [EQUATION visual — ก่อน/หลัง Cap]
+Punchline:
 
+One simple question can turn into 10 tabs, 5 sources, and 1 very messy formula.
 
-────────────────────────────────────────────────────────────────
-SLIDE 2 | THE BIG WHY — Context Effect     (~2 นาที)
-────────────────────────────────────────────────────────────────
-หัวข้อ: ตลาด Index-Linked Insurance กำลัง Boom — AIA อยู่ตรงไหน?
+ตรงนี้คนจะเข้าใจ pain ทันที
 
-→ ตัวเลข market size จริง (Source: GlobalData):
-  Thailand life insurance GWP = THB 636.7 billion (~$18.3B USD) ปี 2023
-  คาด CAGR 4%+ ต่อเนื่องถึงปี 2028 — ตลาดนี้ใหญ่และยังโต
+⸻
 
-→ AIA position (Source: AIA Annual Report 2023):
-  AIA Thailand = #1 market leader
-  Agency market share = 41%
-  VONB growth = +21% ในปี 2023
-  Unit-linked คือ key growth driver ที่สำคัญ
+2. The Market Context: “Why this matters now”
 
-→ Competitive landscape:
-  SCB Life, Muang Thai Life ออก cohort index-linked ใหม่ถี่ขึ้น
-  Index หลากหลายขึ้น, terms ซับซ้อนขึ้น
-  ทีม product dev ต้องตัดสินใจเร็วและแม่นขึ้น
+สไลด์นี้บอกว่า:
 
-→ Insight ที่ต้องขยี้:
-  "ยิ่งตลาดโต ยิ่งต้องการ intelligence มากขึ้น"
-  AIA มี market share สูง — แต่ถ้าขาด tool ที่ดี โอกาสก็ slip ได้
+Index-linked insurance is becoming a fast-growing product space.
+More competitors are entering. More products are being launched. More custom indexes are being used.
 
-→ Visual แนะนำ:
-  CHART แสดง GWP growth trend
-  + PORTRAIT ของ 3 บริษัท (AIA, SCB Life, Muang Thai)
-  + ตัวเลข 41% market share ใหญ่ๆ ไว้กลาง slide
+Key message:
 
+As the market grows, monitoring competitors manually becomes slower, harder, and riskier.
 
-────────────────────────────────────────────────────────────────
-SLIDE 3 | THE HURDLE — ปัญหาที่ทีมเผชิญ   (~2 นาที)
-────────────────────────────────────────────────────────────────
-หัวข้อ: ข้อมูลกระจัดกระจาย — ทีมเสียเวลาหาข้อมูลแทนที่จะวิเคราะห์
+ไม่ต้องลง technical มาก แค่ให้คนรู้ว่า “นี่ไม่ใช่ปัญหาเล็ก ๆ” เพราะตลาดมันโต และข้อมูลจะยิ่งเยอะขึ้น
 
-→ Pain point #1 — ไม่มีที่รวมข้อมูล:
-  Index price, FX rate, participation rate, cohort schedule
-  อยู่คนละที่ ต้องเปิดหลาย file หลาย source
+⸻
 
-→ Pain point #2 — ใช้เวลามาก:
-  ก่อนประชุมทุกครั้ง ต้องใช้เวลาหลายชั่วโมงเพื่อ pull ข้อมูลมารวม
-  ทั้งที่ควรใช้เวลานั้นวิเคราะห์และตัดสินใจแทน
+3. The Current Pain: “The scattered-data problem”
 
-→ Pain point #3 — Compare ยาก:
-  แต่ละ product ของแต่ละบริษัทมี terms ต่างกัน
-  ไม่มีเครื่องมือที่ compare ได้ง่ายๆ ในที่เดียว
+ทำเป็นภาพ before:
 
-→ Insight ที่ขยี้ความรู้สึก:
-  "เรามี data แต่ไม่มี intelligence
-   เหมือนมีวัตถุดิบแต่ไม่มีครัว"
+พูดประมาณนี้:
 
-→ Visual แนะนำ:
-  FLOWCHART แสดง current process ที่วุ่นวาย
-  ลูกศรวนไปมาหลาย source → ใช้เวลานาน → ได้ข้อมูลช้า
+“Today, the information is available, but not accessible in one place. To understand one competitor product, the team may need to move across several websites, documents, and formulas.”
 
+Hook sentence:
 
-────────────────────────────────────────────────────────────────
-SLIDE 4 | THE VISION — เปิดตัว Hero (Demo) (~3 นาที)
-────────────────────────────────────────────────────────────────
-หัวข้อ: Index Intelligence Dashboard — ข้อมูลทุกอย่างในที่เดียว
+The issue is not lack of information. The issue is lack of connection.
 
-→ เปิด Power BI จริงให้ดู (หรือ screenshot ถ้า demo ไม่ได้)
-  เริ่มจาก Product Viewer — เลือก product แล้วกราฟขึ้นทันที
+อันนี้คมมาก ใช้ได้เลย
 
-→ Tab ① Product Viewer:
-  เลือก บริษัท → Product → Cohort
-  เห็น movement, upside/downside % ทันที ไม่ต้องคำนวณเอง
+⸻
 
-→ Tab ② Comparator:
-  เลือก 2 products แล้วเห็นกราฟเทียบกัน
-  rebased ที่ Day 0 = 100 แก้ปัญหา cohort start ไม่ตรงกัน
+4. The Hidden Complexity: “One product is not one data point”
 
-→ Tab ③ Index Dashboard:
-  เห็น 5 indices พร้อมกัน — 1M / 3M / YTD
-  Conditional formatting สีแดง/เขียว เห็นทันทีว่าอันไหนดี
+สไลด์นี้โชว์ตัวอย่าง product เดียว เช่น Muang Thai Smart Link Pro 10/1
+พูดว่า:
 
-→ Tab ④ FX & Participation + Tab ⑤ Cohort Reference:
-  FX monitor + ตาราง terms ทุก product ทุก cohort
+“An index-linked product is not just a product name. It is a chain of connected variables. If one variable is missing, the return cannot be calculated correctly.”
 
-→ Key message:
-  "จากที่เคยใช้หลายชั่วโมง — ตอนนี้ใช้ 30 วินาที"
+Key takeaway:
 
-→ Visual แนะนำ:
-  Screenshot จริงของ dashboard ทีละ tab
-  [PORTRAIT visual — show the actual tool]
+To monitor the market, we do not only need data. We need linked data.
 
+⸻
 
-────────────────────────────────────────────────────────────────
-SLIDE 5 | THE OPTION — ทำงานยังไง ทำไมถึงเหมาะ (~2.5 นาที)
-────────────────────────────────────────────────────────────────
-หัวข้อ: Excel + Power BI — ทำงานได้บนคอมบริษัท ไม่ต้องพึ่ง internet
+5. The Vision: “OneView”
 
-→ Architecture ง่ายๆ:
-  Excel เก็บข้อมูล (4 sheets)
-  → Power BI อ่านแล้วแสดงผล
-  ไม่ต้องพึ่ง cloud หรือ internet เลย
-  เหมาะกับ corporate environment ของ AIA พอดี
+Reveal dashboard เหมือนเปิดตัว product:
 
-→ อัปเดตง่าย:
-  Paste ราคา index ใหม่เดือนละครั้ง
-  → กด Refresh → Dashboard อัปเดตทุกอย่างใน 15 นาที
+Introducing OneView
+One dashboard. Every product. Every index. Every answer.
 
-→ ขยายได้ในอนาคต:
-  เพิ่ม product ใหม่ บริษัทใหม่ index ใหม่ได้เรื่อยๆ
-  โดยไม่ต้อง rebuild ระบบ
+ตรงนี้เป็น turning point จาก pain → solution
 
-→ Before vs After:
-  BEFORE: หลาย files, หลายชั่วโมง, คำนวณเอง, error-prone
-  AFTER:  1 dashboard, 15 นาที, real-time, พร้อมใช้ทันที
+พูดว่า:
 
-→ Visual แนะนำ:
-  TIMELINE หรือ FLOWCHART แบบ Before → After
-  2 กล่องเปรียบเทียบชัดๆ
+“OneView was designed to bring all key market information into one dashboard: competitor products, index providers, cohorts, NAV/index levels, FX rates, participation rates, and return calculations.”
 
+ทำให้มันฟังเหมือน product launch ไม่ใช่แค่ demo dashboard
 
-────────────────────────────────────────────────────────────────
-SLIDE 6 | THE CLOSE — One Last Hook + Next Steps (~1.5 นาที)
-────────────────────────────────────────────────────────────────
-หัวข้อ: Dashboard พร้อมใช้แล้ว — ขอแค่ข้อมูลจริงและ feedback
+⸻
 
-→ กลับมาที่ opening hook:
-  "จำคำถามแรกได้ไหม — index ขึ้น 20% ได้กลับมา 9.6%?"
-  ตอนนี้ dashboard บอกตัวเลขนี้ให้ทุก product ทุก cohort
-  แบบ real-time ไม่ต้องคำนวณเองอีกแล้ว
+6. The Demo Story: “From 10 tabs to 1 view”
 
-→ สิ่งที่ทำมาแล้ว (deliverables):
-  - Excel template 4 sheets (Product Master, Cohort, Index Prices, FX)
-  - Power BI dashboard 5 tabs
-  - DAX 17 measures
-  - คู่มือ setup ทีละขั้น
-  พร้อม deploy ได้เลย ทำงานบนคอมบริษัทโดยไม่ต้อง internet
+อย่า demo แบบกดทุกปุ่มมั่ว ๆ ให้ demo เป็น story
 
-→ สิ่งที่ต้องการจากทีม:
-  ข้อมูลจริงครบทุก product ที่ต้องการ monitor
-  (index prices, FX rates, cohort schedule)
-  + feedback ว่าอยากเพิ่ม feature อะไรใน iteration ต่อไป
+ใช้ scenario เดิม:
 
-→ Next steps 3 ขั้น:
-  ① ทีมส่งข้อมูลจริงมา
-  ② ใส่ใน Excel template
-  ③ Refresh Power BI แล้วใช้งานได้ทันที
+“Let’s answer the opening question: If the index increases, what is the estimated return?”
 
-→ Closing line:
-  "Project นี้ไม่ได้ launch product ใหม่
-   แต่ทำให้ทีมเห็น product ที่มีอยู่
-   ได้ชัดขึ้น เร็วขึ้น และแม่นขึ้น"
+Demo path:
 
-→ Visual แนะนำ:
-  Slide สะอาด — สรุป deliverables + Next Steps 3 ขั้น
-  [PORTRAIT + TIMELINE visual]
+1. เลือก company
+2. เลือก product
+3. เลือก cohort
+4. ดู index level / FX rate / PR
+5. Dashboard คำนวณ estimated return
+6. เทียบ competitor product
 
+พูดว่า:
 
-================================================================
-TIMING SUMMARY (รวม 15 นาที)
-================================================================
+“Instead of searching, copying, and calculating, the team can now move directly from question to answer.”
 
-  Slide 1  Hook              ~1.5 นาที
-  Slide 2  Big Why           ~2.0 นาที
-  Slide 3  Hurdle            ~2.0 นาที
-  Slide 4  Vision (Demo)     ~3.0 นาที  ← กระดูกสันหลัง ตัดไม่ได้
-  Slide 5  How it works      ~2.5 นาที
-  Slide 6  Close             ~1.5 นาที
-  Q&A buffer                 ~2.5 นาที
-  ─────────────────────────────────────
-  รวม                        15 นาที
+Hook sentence:
 
-💡 Tips: ถ้าเวลาน้อยกว่า 15 นาที ให้ตัด Slide 5 ให้สั้นลง
-         แต่ Slide 4 (Demo) ต้องอยู่เสมอ เพราะนั่นคือ Hero ของ presentation
+OneView does not just show data. It shortens the distance between data and decision.
 
-================================================================
+⸻
 
+7. Why Power BI: “Available, maintainable, scalable”
 
+สไลด์นี้ขาย practicality:
 
-Main Idea → This Power BI dashboard is the intelligence tool AIA's product team needs
-Big Why → ตลาด index-linked insurance กำลังโต และ competition เข้ม ข้นขึ้นทุกวัน
-Hurdle → แต่ข้อมูลกระจัดกระจาย ทีมเสียเวลาหาข้อมูลแทนที่จะวิเคราะห Vision → Our Power BI dashboard รวมทุกอย่างไวในที่เดียว — index, FX,
-cohort, participation rate
-Option → ใช้งานได้เลยบนคอมบริษัท อัปเดตง่าย ขยายได้ ไม่ต้อง internet
-Close → ATA ควร utilize dashboardนี้เพื่อให้ทม product dev ตัดสิน ใจได้เร็วและแม่นขึ้น
+* Already available on AIA internal computers
+* Easy to update by refreshing / updating data source
+* No need for new platform adoption
+* Familiar interface
+* Can scale with more companies/products/indexes
+* Can be maintained by future interns/team members
+
+Key message:
+
+This is not a one-time file. It is a reusable intelligence tool.
+
+อันนี้สำคัญ เพราะ manager จะสนใจว่าใช้ต่อได้ไหม ไม่ใช่สวยอย่างเดียว
+
+⸻
+
+8. Business Impact: “What OneView changes”
+
+แบ่งเป็น 3 impact:
+
+Speed
+
+จาก manual search → dashboard view
+
+Accuracy
+
+ลด human error จากการ copy, paste, formula
+
+Strategy
+
+ช่วยดู competitor trend และ support product development
+
+ประโยคคม:
+
+The dashboard helps the team spend less time finding information and more time using information.
+
+⸻
+
+9. Future Vision: “From dashboard to intelligence system”
+
+สไลด์นี้ทำให้ดูใหญ่ขึ้น:
+
+Today: Market dashboard
+Next: Alert system / automated update / product comparison / real-time index feed
+
+พูดว่า:
+
+“OneView can start as a monitoring dashboard, but over time it can become an index-linked intelligence system for product strategy.”
+
+Key message:
+
+This is the first step toward faster, smarter product intelligence.
+
+⸻
+
+10. Closing: “Why AIA should use it”
+
+ปิดด้วย vision:
+
+“In a fast-growing market, the winner is not the company with the most data. The winner is the company that understands the data fastest.”
+
+แล้วต่อ:
+
+“OneView gives the team one place to monitor competitors, understand product mechanics, track index movements, and calculate returns. It turns scattered data into connected intelligence.”
+
+Final line:
+
+OneView: One dashboard. Every product. Every index. Every answer.
+
+⸻
+
+Suggested Slide Order
+
+1. Title
+    OneView: Every Product. Every Index. Every Answer.
+2. Hook Question
+    If the index increases by 20%, what return does the customer get?
+3. Reality Check
+    The answer is hidden across multiple sources.
+4. Market Why
+    Index-linked insurance is growing fast.
+5. Pain Point
+    Information exists, but it is scattered.
+6. Complexity
+    One product = many moving parts.
+7. Solution Reveal
+    Introducing OneView.
+8. Dashboard Demo
+    From question to answer in one view.
+9. Why Power BI
+    Available, maintainable, scalable.
+10. Business Impact
+    Faster monitoring. Better accuracy. Smarter decisions.
+11. Future Vision
+    From dashboard to product intelligence system.
+12. Closing
+    One dashboard. Every product. Every index. Every answer.
+
+⸻
+
+Best Hook Script
+
+ใช้เปิดจริงได้เลย:
+
+“Before we introduce our dashboard, let’s start with one simple question.
+If an index-linked product’s index increases by 20%, what return does the customer actually get?
+
+At first, the answer sounds easy. But in reality, it depends on the product, the cohort, the initial index level, the latest index level, FX rate, participation rate, and the return formula.
+
+So one simple question quickly becomes multiple tabs, multiple sources, and multiple calculations.
+
+That is exactly the problem OneView was built to solve.”
