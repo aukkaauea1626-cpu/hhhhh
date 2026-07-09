@@ -232,3 +232,12 @@ TIMING SUMMARY (รวม 15 นาที)
          แต่ Slide 4 (Demo) ต้องอยู่เสมอ เพราะนั่นคือ Hero ของ presentation
 
 ================================================================
+
+
+
+Main Idea → This Power BI dashboard is the intelligence tool AIA's product team needs
+Big Why → ตลาด index-linked insurance กำลังโต และ competition เข้ม ข้นขึ้นทุกวัน
+Hurdle → แต่ข้อมูลกระจัดกระจาย ทีมเสียเวลาหาข้อมูลแทนที่จะวิเคราะห Vision → Our Power BI dashboard รวมทุกอย่างไวในที่เดียว — index, FX,
+cohort, participation rate
+Option → ใช้งานได้เลยบนคอมบริษัท อัปเดตง่าย ขยายได้ ไม่ต้อง internet
+Close → ATA ควร utilize dashboardนี้เพื่อให้ทม product dev ตัดสิน ใจได้เร็วและแม่นขึ้น
